@@ -7,6 +7,7 @@ namespace Faonni\Price\Observer;
 
 use Magento\Framework\Event\ObserverInterface;
 use Magento\Framework\Event\Observer;
+use Magento\Quote\Model\Quote;
 use Faonni\Price\Helper\Data as PriceHelper;
 use Faonni\Price\Model\CalculatorInterface;
 
@@ -54,9 +55,15 @@ class ValidatorObserver implements ObserverInterface
         if ($this->isRoundEnabled()) {
             /** @var \Magento\SalesRule\Model\Rule\Action\Discount\Data $discountData */
             $discountData = $observer->getEvent()->getData('result');
-            $discountData->setAmount(
-                $this->calculator->calculate($discountData->getAmount())
-            );
+            $roundedAmount = $this->calculator->calculate($discountData->getAmount());
+            $discountData->setAmount($roundedAmount);
+
+            $quote = $observer->getEvent()->getData('quote');
+            if (!$quote instanceof Quote
+                || (string)$quote->getQuoteCurrencyCode() === (string)$quote->getBaseCurrencyCode()
+            ) {
+                $discountData->setBaseAmount($roundedAmount);
+            }
         }
     }
 

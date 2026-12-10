@@ -23,7 +23,10 @@
         <plugin name="faonni_price" type="Faonni\Price\Plugin\Directory\Model\Currency"/>
     </type>
     <type name="Magento\Catalog\Model\Product\Type\Price">
-        <plugin name="faonni_price" type="Faonni\Price\Plugin\Catalog\Model\Product\Type\PricePlugin"/>
+        <plugin name="faonni_price" type="Faonni\Price\Plugin\Catalog\Model\Product\Type\PricePlugin" sortOrder="200"/>
+    </type>
+    <type name="Magento\Quote\Model\Quote\Address\Total\Shipping">
+        <plugin name="faonni_price_shipping" type="Faonni\Price\Plugin\Quote\Address\Total\ShippingPlugin" sortOrder="200"/>
     </type>
     <type name="Magento\Catalog\Pricing\Price\FinalPrice">
         <plugin name="faonni_price_final_price" type="Faonni\Price\Plugin\Catalog\Pricing\Price\FinalPricePlugin"/>

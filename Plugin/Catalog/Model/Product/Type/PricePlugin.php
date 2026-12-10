@@ -5,6 +5,7 @@
  */
 namespace Faonni\Price\Plugin\Catalog\Model\Product\Type;
 
+use Magento\Catalog\Model\Product;
 use Magento\Catalog\Model\Product\Type\Price;
 use Faonni\Price\Helper\Data as PriceHelper;
 use Faonni\Price\Model\CalculatorInterface;
@@ -55,6 +56,30 @@ class PricePlugin
     ) {
         if ($this->isRoundEnabled()) {
             $price = $this->calculator->calculate($price);
+        }
+        return $price;
+    }
+
+    /**
+     * Round final price (after catalog rules and custom options) when base-price rounding is enabled.
+     *
+     * @param Price $subject
+     * @param float|bool|null $price
+     * @param float|int|null $qty
+     * @param Product|null $product
+     * @return float|bool|null
+     */
+    public function afterGetFinalPrice(
+        Price $subject,
+        $price,
+        $qty = null,
+        $product = null
+    ) {
+        if ($this->isRoundEnabled() && $price !== null && $price !== false) {
+            $price = $this->calculator->calculate($price);
+            if ($product instanceof Product) {
+                $product->setFinalPrice($price);
+            }
         }
         return $price;
     }
